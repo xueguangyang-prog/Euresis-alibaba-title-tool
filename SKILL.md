@@ -1,7 +1,7 @@
 ---
 name: euresis-alibaba-title-intelligence
 description: Research vehicle-specific wheel fitment, qualify manually imported Google and Alibaba keywords, analyze competitors with verifiable source URLs, and generate evidence-backed Alibaba International titles for forged and cast wheels. Use when researching a vehicle or generation, cleaning keyword spreadsheets, mapping competitors, building keyword coverage, or producing and auditing Alibaba product titles.
-version: 1.3.0
+version: 1.3.1
 ---
 
 # Euresis Alibaba Title Intelligence Skill
@@ -314,3 +314,19 @@ The following requirements supersede conflicting portfolio targets and title rul
 - Research tables are mandatory outputs, not optional narrative summaries. Use exact product-page links and trace each value to a source.
 
 Update version metadata to 1.3.0 when this policy is committed.
+
+## International B2B specification-keyword policy (V1.3.1)
+
+For wheel listings, specifications are first-class buyer-intent keywords, not merely backend attributes. The keyword taxonomy and title coverage model must explicitly include:
+- Diameter / Size (e.g. 19 inch, 20 inch, 19/20 inch staggered)
+- Rim width (e.g. 9.5J, 10.5J)
+- PCD / bolt pattern (e.g. 5x112)
+- Offset / ET (e.g. ET20, ET25; preserve the exact notation and units)
+- Center bore / CB (e.g. 66.6 mm) when verified and useful
+- Front/rear axle and staggered configuration
+
+International B2B title strategy should prioritize clear product category + vehicle application + the most differentiating verified specifications. Suggested slot priority for a vehicle-specific wheel title: forged wheel core phrase; `for` + make/model/chassis; size/diameter and width; PCD; ET/offset; verified model-code Style reference; finish/construction; manufacturer/custom/B2B modifier. The order may change for natural English and keyword evidence.
+
+Do not force every specification into every title. Use only specifications that are true for the listed SKU or the clearly stated configurable offer. For custom wheels, include a range or selectable options only when the supplier genuinely offers them and the product page attributes support that range. Never imply one fixed wheel has multiple incompatible PCD/ET values. For staggered fitment, distinguish front and rear sizes/widths/ET where needed. Keep center bore lower priority than size, PCD, and ET unless it is a key fitment differentiator.
+
+Alibaba public listings show buyers and sellers using size, PCD, and ET in wheel product titles and structured product attributes; these observations are keyword research evidence, not proof of ranking or search volume. Official Alibaba listing guidance emphasizes relevant core keywords and important product details, natural wording, and a 128-character ceiling. Treat the title as a concise product identifier, not a dump of all configurable options.
