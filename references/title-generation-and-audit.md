@@ -195,3 +195,23 @@ For the current SYAC workflow, this section supersedes the generic 50-title port
 |---|---|---:|---|---|---|---|---|
 
 Also provide a structure template separately from the 15 populated candidates so the user can later insert verified high-value platform keywords without redesigning the title architecture.
+
+## 14. International B2B wheel-title specification slots
+
+For wheel listings, consider this title architecture before adding finish or generic promotional language:
+
+`[Forged Wheel Core] + for [Make Model Chassis] + [Size / Diameter] + [Width] + [PCD] + [ET / Offset] + [Model-Code Style] + [Finish / Construction / Manufacturer modifier]`
+
+Priority guidance:
+1. Core product term: Forged Wheels / Custom Forged Wheels.
+2. Vehicle application: use `for` before make/model/chassis (e.g. `for BMW G80 M3`).
+3. Size/diameter: use buyer-readable forms such as `19 Inch`, `20 Inch`, or `19/20 Inch Staggered` when the product supports them.
+4. PCD: use exact bolt pattern such as `5x112 PCD` when verified.
+5. ET/offset: use exact notation such as `ET20` or `ET25 Offset` when verified.
+6. Width: include exact J width when useful and supported (e.g. `9.5J 10.5J`); distinguish front and rear if staggered.
+7. Model-code Style reference: use only after trademark/consumer-confusion review; pair exact code with `Style`.
+8. Finish, monoblock/multi-piece, manufacturer/custom/wholesale modifiers: include only when supported and when space remains.
+
+The 15-title portfolio should deliberately distribute specification coverage across titles instead of forcing every dimension into every title. A candidate should include the most relevant available specs for its target buyer intent. Do not invent generic values such as 5x112 or ET20 just because they are common in a vehicle segment. For configurable offers, state ranges/options only when the listing truly supports them; never present a menu of incompatible options as one fixed SKU. Do not confuse the vehicle's OEM fitment specification with the SYAC product's actual offered specification.
+
+A title may be near 128 characters, but the length target is subordinate to relevance, accuracy, and readability. A title with no verified SKU/configuration data can be a structural draft only and must be marked pending specification verification.
