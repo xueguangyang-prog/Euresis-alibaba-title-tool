@@ -220,3 +220,18 @@ OEM and competitor model codes are priority research terms. Their title eligibil
 ## 14. Public keyword research when platform exports are absent
 
 When Google Keywords and Alibaba Keywords imports are unavailable, collect publicly observable keyword seeds from search suggestions, indexed product titles, competitor category/product pages, and public marketplace listings where accessible. Store source URL, observation date, query/context, and source type. Label these as Publicly observed keyword seed or Research proxy. They are not Google search-volume data, Alibaba search-frequency data, or verified popularity rankings. Never fabricate numeric metrics or platform demand.
+
+## 15. Wheel specification keywords for international B2B search
+
+Treat these as distinct, high-priority keyword dimensions:
+
+| Dimension | Common English forms | Qualification requirements |
+|---|---|---|
+| Diameter | Size, inch, 19 inch, 20-inch | Must match actual SKU or supported configurable range |
+| Width | Width, 9.5J, 10.5J | Preserve J notation and axle assignment |
+| Bolt pattern | PCD, 5x112, 5x120, bolt pattern | Must match drilled configuration; do not merge patterns |
+| Offset | ET, offset, ET20, +20mm | Preserve source notation, sign, unit, and front/rear assignment |
+| Center bore | CB, center bore, hub bore, 66.6mm | Must be verified; do not assume interchangeable tolerances |
+| Configuration | Staggered, square, front, rear | Must match the offered setup and axle-specific specs |
+
+For title prioritization, generally rank Size/diameter, PCD, and ET as primary fitment parameters; width/J as another high-value parameter; center bore as conditional/high-specificity. This is a strategic priority, not a claim about measured Alibaba search volume. Keep exact specs as separate entities and compound long-tail phrases. Do not globally block numeric or alphanumeric parameter tokens.
