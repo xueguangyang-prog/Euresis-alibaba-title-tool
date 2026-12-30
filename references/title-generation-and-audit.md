@@ -215,3 +215,80 @@ Priority guidance:
 The 15-title portfolio should deliberately distribute specification coverage across titles instead of forcing every dimension into every title. A candidate should include the most relevant available specs for its target buyer intent. Do not invent generic values such as 5x112 or ET20 just because they are common in a vehicle segment. For configurable offers, state ranges/options only when the listing truly supports them; never present a menu of incompatible options as one fixed SKU. Do not confuse the vehicle's OEM fitment specification with the SYAC product's actual offered specification.
 
 A title may be near 128 characters, but the length target is subordinate to relevance, accuracy, and readability. A title with no verified SKU/configuration data can be a structural draft only and must be marked pending specification verification.
+
+
+## 15. V1.4.0 — Numeric specification, competitor-first, portfolio coverage policy
+
+This section supersedes conflicting title-order, placeholder, and competitor-coverage guidance above for SYAC title batches.
+
+### 15.1 Title architecture: competitor model first
+
+For competitor-style search intent, use this order:
+
+`[Exact Competitor Model] Style + Custom Forged Wheels for [Make Model Chassis] + [numeric diameter] + [numeric width] + [PCD] + [ET] + [other qualified terms]`
+
+Examples are structural only:
+- `1000M Style Custom Forged Wheels for BMW M4 G82 20/21 Inch 9.5J 10.5J 5x112 ET20...`
+- `VS-5RS Style Custom Forged Wheels for BMW M4 F82 19 Inch 9.5J 10.5J 5x120 ET22...`
+
+For titles without a competitor style target, begin with the strongest high-intent product/vehicle phrase. Do not force a competitor code into every title.
+
+### 15.2 Numeric parameters, not placeholders
+
+- Prohibited as parameter substitutes: `Custom Size`, `Custom Width`, `Custom ET`, `Custom PCD`, and equivalent generic placeholders.
+- Use concrete numeric values drawn from verified OEM/aftermarket/owner fitment evidence, recurring public examples, or supplied keyword exports.
+- The parameter selection report must state the evidence class, source count, exact sources, vehicle/generation/market/trim, axle, and whether the value is a fixed fitment, an example, or a research proxy.
+- Prefer combinations repeated in relevant evidence over isolated one-off values, but do not call them search-volume popular without keyword metrics.
+- Preserve exact front/rear pairings. If a title compresses a staggered setup, use a clear format such as `19x9.5 20x10.5` and ensure the axle order is known.
+- A numeric parameter in a title is a searchable reference configuration. It must not be presented as universally compatible with every trim or vehicle.
+
+### 15.3 Full customization capability
+
+SYAC may customize all wheel parameters on request, subject to engineering feasibility and final vehicle clearance review. This includes diameter, width, offset/ET, PCD, center bore, profile/concavity, construction details, and finish.
+
+Therefore:
+- Do not constrain SYAC's product capability to OEM or competitor fitment tables.
+- Do not replace concrete numeric search terms with generic customization placeholders.
+- Explain that other specifications are customizable in the product description or listing attributes; the title should use selected high-intent numeric examples.
+- Never imply every possible combination is already manufactured, stocked, or universally vehicle-compatible.
+
+### 15.4 Competitor model coverage is mandatory
+
+Create a competitor coverage ledger before title drafting. Every relevant, title-eligible competitor model must be used in at least one title, with the model code + `Style` at the beginning of that title. Each mapping must contain an exact verified product URL.
+
+The 15-title target remains preferred. If there are more title-eligible competitor models than can be represented naturally in 15 titles:
+1. Group multiple model references in one title only if readable and not misleading; otherwise
+2. Expand beyond 15 and explain that mandatory competitor coverage takes precedence over the preferred count.
+
+Never silently omit an eligible competitor model. Report blocked, pending, and excluded models separately with reasons. OEM model codes must be tracked separately from competitor product models.
+
+### 15.5 Portfolio-level keyword optimization
+
+Optimize all titles as one portfolio:
+1. Guarantee coverage of every eligible competitor model.
+2. Cover the strongest high-intent core terms.
+3. Maximize coverage of researched numeric specifications (diameter, width, PCD, ET, center bore) and exact compound combinations.
+4. Cover vehicle/chassis/body/trim variants without cross-generation errors.
+5. Distribute construction, finish, custom, manufacturer, supplier, and wholesale terms.
+6. Use remaining characters for additional qualified terms, not repetition or filler.
+
+Use weighted set cover or an equivalent transparent selection method. Report:
+- title-level keyword coverage;
+- portfolio-level unique keyword coverage;
+- competitor-model coverage;
+- specification-value coverage by dimension;
+- repeated terms and why repetition is justified;
+- high-priority uncovered terms and reasons.
+
+### 15.6 Mandatory parameter evidence labels
+
+Use one of:
+- `PLATFORM_METRIC`: value/phrase directly present in imported Alibaba or Google keyword data; preserve which platform.
+- `REPEATED_COMPETITOR_SPEC`: repeated in multiple relevant competitor product records.
+- `OWNER_CASE`: one or more documented owner installations; case-level only.
+- `OEM_REFERENCE`: original equipment specification, not automatically an aftermarket recommendation.
+- `PUBLIC_MARKETPLACE_PROXY`: observed in public marketplace titles/suggestions; not a measured search metric.
+- `CALCULATED`: derived with formula and input evidence.
+- `UNVERIFIED`: not eligible for a factual title claim.
+
+A numeric value may be used as a reference search term only if its evidence label and scope are retained. Do not mix values from unrelated chassis, axles, markets, or trims.
