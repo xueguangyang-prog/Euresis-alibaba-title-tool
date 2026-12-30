@@ -235,3 +235,43 @@ Treat these as distinct, high-priority keyword dimensions:
 | Configuration | Staggered, square, front, rear | Must match the offered setup and axle-specific specs |
 
 For title prioritization, generally rank Size/diameter, PCD, and ET as primary fitment parameters; width/J as another high-value parameter; center bore as conditional/high-specificity. This is a strategic priority, not a claim about measured Alibaba search volume. Keep exact specs as separate entities and compound long-tail phrases. Do not globally block numeric or alphanumeric parameter tokens.
+
+
+## 16. V1.4.0 — Numeric fitment parameters and competitor model coverage
+
+### Numeric specifications are high-value keyword entities
+
+Treat exact numeric parameter phrases and combinations as first-class keyword entities, not generic attributes:
+- diameter: `19 Inch`, `20 Inch`, `21 Inch`;
+- width: `9.5J`, `10J`, `10.5J`, `11J`;
+- PCD: `5x112`, `5x120`;
+- offset: `ET15`, `ET20`, `ET22`, `ET25`, `ET29`, `ET35`, `ET40`;
+- center bore: exact values only where sourced;
+- compound combinations: e.g. `20x9.5 21x10.5 5x112 ET20`.
+
+These examples are search/research seeds, not claims that every value fits every vehicle. Keep numeric values tied to their source, target configuration, axle, and evidence class. Never fabricate search metrics or call a parameter popular based only on an isolated example.
+
+### Parameter demand/evidence ranking
+
+Rank exact parameter phrases using this hierarchy:
+1. Imported Alibaba Search Frequency / Search Trend, if supplied.
+2. Imported Google Search Volume / CPC / Competition, kept as a separate platform signal.
+3. Repetition across exact competitor product pages for the target vehicle/generation.
+4. Repetition across documented owner installations, with case count and scope.
+5. Public marketplace listings and search suggestions as qualitative proxy only.
+
+A parameter's occurrence frequency in a collected sample is not equivalent to platform search volume. Reports must label the metric and denominator.
+
+### Competitor model keyword coverage
+
+- Store every competitor brand and exact model code as a separate keyword entity.
+- Track title eligibility independently from research eligibility.
+- Every relevant, title-eligible competitor model must be represented in at least one final title candidate.
+- For competitor-style public title wording, pair the model code with `Style` and place it at the beginning of the title, subject to trademark and marketplace-policy review.
+- Do not collapse two distinct competitor models into one canonical keyword.
+- If a model is excluded, pending, or blocked, preserve it with reason code and show it in the coverage ledger; do not silently omit it.
+- Distinguish competitor model codes from OEM wheel codes in keyword categories and coverage reporting.
+
+### Customization semantics
+
+When the manufacturer confirms full customization, classify `custom forged wheels`, `custom wheel size`, `custom offset`, and related terms as capability/search-intent terms. However, never use generic phrases such as `Custom Size`, `Custom Width`, or `Custom ET` to replace concrete numeric keyword entities in a title. Concrete examples must retain their evidence class and must not imply universal fitment.
