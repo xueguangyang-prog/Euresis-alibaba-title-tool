@@ -234,3 +234,16 @@ Do not describe an observed pattern as a popular search term unless actual keywo
 | trademark/policy review | Decision and rationale |
 
 Coverage must be calculated as eligible competitor models represented in at least one title divided by all eligible competitor models. Pending/blocked models are reported separately, never silently removed from the denominator without explanation.
+
+
+## 12. V1.5.0 — Flexible keyword-file intake and import validation
+
+The intake layer accepts XLSX, XLS, CSV, and TXT. It must support separate Google and Alibaba exports, multiple files per platform, and combined workbooks with separate or mixed sheets. Do not assume filenames, sheet names, header names, row order, or fixed column positions.
+
+For each source file, preserve filename, file type, import batch, platform, sheet, original row number, raw keyword, all original columns/values, import date, parse status, and errors. Inspect accessible sheets and identify header rows; report any sheets or rows that could not be inspected.
+
+Map fields semantically. Keep Google search volume/CPC/competition distinct from Alibaba search frequency/search trend/supplier competition. Never coerce generic Competition into Competition Index without evidence, mix platform metrics, or impute missing values. Keep currencies, units, market, language, and date ranges.
+
+Perform validation for blank terms, repeated headers, duplicate rows, invalid metrics, mixed market/language scopes, encoding/delimiter problems, and malformed data. Preserve the raw value and log any parsed value and validation decision. Deduplicate only the canonical analysis layer; raw rows remain intact and traceable.
+
+When no export is supplied, continue with public research proxies and state explicitly that no platform export was provided. When a file arrives later, merge it into the existing task and rerun qualification, coverage, and title audit without discarding prior evidence.
