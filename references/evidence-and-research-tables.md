@@ -189,3 +189,48 @@ Do not provide only a combined multi-generation summary. Create a separate table
 Create separate rows for distinct OEM wheel models/codes and distinct front/rear combinations. Keep OEM Optional, aftermarket, owner-installed, and calculated fitment in separate tables or clearly separated sections. Do not merge body styles or generations (e.g. G80 Sedan and G81 Touring).
 
 OEM wheel specifications are a factual vehicle research output. They must not be presented as the title keyword strategy or as a recommendation to place those dimensions in a SYAC listing title. OEM model codes can still be stored as independent keyword entities.
+
+
+## 10. Numeric parameter pattern evidence for title selection
+
+When selecting concrete numeric values for titles, maintain a separate parameter-pattern table. One row represents one exact configuration or parameter phrase.
+
+| Field | Required content |
+|---|---|
+| parameter_pattern_id | Stable ID |
+| target vehicle | Make/model/chassis/body |
+| model year / market / trim | Exact scope where available |
+| axle pairing | Front and rear kept separate |
+| diameter | Exact numeric value |
+| width | Exact J value |
+| PCD | Exact bolt pattern |
+| ET/offset | Exact value and sign convention |
+| center bore | Exact value when sourced |
+| fitment class | OEM / OEM Optional / Aftermarket / Owner Actual / Calculated |
+| source count | Number of independent supporting records |
+| source URLs | Exact URLs for every supporting record |
+| evidence label | PLATFORM_METRIC / REPEATED_COMPETITOR_SPEC / OWNER_CASE / OEM_REFERENCE / PUBLIC_MARKETPLACE_PROXY / CALCULATED / UNVERIFIED |
+| observed frequency | Count within the reviewed sample only |
+| platform metric | Exact supplied metric and platform, otherwise null |
+| title use | eligible / conditional / research-only / excluded |
+| caveat | Compatibility, market, trim, axle, or sample limitation |
+
+Do not describe an observed pattern as a popular search term unless actual keyword-platform metrics support that description. Use phrases such as `repeated in 4 of 9 reviewed competitor listings` when that is what the evidence establishes.
+
+## 11. Competitor model coverage ledger
+
+| Field | Required content |
+|---|---|
+| competitor_id | Stable ID |
+| brand | Exact competitor brand |
+| model_code | Exact marketed model |
+| exact_product_url | Verified product URL |
+| target vehicle/generation | Exact claim or research association |
+| evidence class | Official / retailer / owner / community |
+| title eligibility | eligible / conditional / pending / blocked |
+| style phrase | Exact `[model] Style` form |
+| title_id | At least one title ID if eligible |
+| exclusion reason | Required when not represented |
+| trademark/policy review | Decision and rationale |
+
+Coverage must be calculated as eligible competitor models represented in at least one title divided by all eligible competitor models. Pending/blocked models are reported separately, never silently removed from the denominator without explanation.
