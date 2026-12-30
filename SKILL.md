@@ -1,7 +1,7 @@
 ---
 name: euresis-alibaba-title-intelligence
 description: Research vehicle-specific wheel fitment, qualify manually imported Google and Alibaba keywords, analyze competitors with verifiable source URLs, and generate evidence-backed Alibaba International titles for forged and cast wheels. Use when researching a vehicle or generation, cleaning keyword spreadsheets, mapping competitors, building keyword coverage, or producing and auditing Alibaba product titles.
-version: 1.3.1
+version: 1.4.0
 ---
 
 # Euresis Alibaba Title Intelligence Skill
@@ -330,3 +330,63 @@ International B2B title strategy should prioritize clear product category + vehi
 Do not force every specification into every title. Use only specifications that are true for the listed SKU or the clearly stated configurable offer. For custom wheels, include a range or selectable options only when the supplier genuinely offers them and the product page attributes support that range. Never imply one fixed wheel has multiple incompatible PCD/ET values. For staggered fitment, distinguish front and rear sizes/widths/ET where needed. Keep center bore lower priority than size, PCD, and ET unless it is a key fitment differentiator.
 
 Alibaba public listings show buyers and sellers using size, PCD, and ET in wheel product titles and structured product attributes; these observations are keyword research evidence, not proof of ranking or search volume. Official Alibaba listing guidance emphasizes relevant core keywords and important product details, natural wording, and a 128-character ceiling. Treat the title as a concise product identifier, not a dump of all configurable options.
+
+
+## User-specific title strategy policy (V1.4.0 — supersedes conflicting title rules above)
+
+The following rules are mandatory for SYAC wheel title research and generation. They supersede any earlier instruction that puts generic product wording before competitor style codes, uses placeholders instead of numeric specifications, or excludes a competitor model to preserve a fixed title count.
+
+### A. Concrete parameter values are required; generic placeholders are prohibited
+
+- Never use generic placeholder phrases such as `Custom Size`, `Custom Width`, or `Custom ET` as substitutes for actual numeric search terms in title candidates.
+- Research and select concrete, buyer-searchable parameter values: diameter (e.g. 19 Inch, 20 Inch, 21 Inch), width (e.g. 9.5J, 10J, 10.5J, 11J), PCD (e.g. 5x112, 5x120), and ET/offset values (e.g. ET15, ET20, ET22, ET25, ET29, ET35, ET40), plus center bore where relevant and evidenced.
+- Numeric examples above are discovery prompts, not universal fitment claims or measured popularity rankings. Do not copy a value into a title unless its evidence class and target context are recorded.
+- Rank parameter candidates using the evidence ladder: (1) supplied Alibaba keyword metrics; (2) supplied Google keyword metrics as a separate signal; (3) repeated exact specifications across relevant competitor product pages and documented owner installations; (4) public marketplace/search suggestions as qualitative proxies. Never invent search volume or call a proxy a measured popular keyword.
+- When no platform keyword exports exist, label the selected numeric combinations as `publicly observed recurring fitment/specification patterns` or `research proxy`, state the sample and source URLs, and do not claim verified search demand.
+- Preserve front/rear axle pairing and distinguish square from staggered setups. Do not combine front and rear numbers from unrelated vehicles or products into one fictional configuration.
+
+### B. SYAC customization capability
+
+- SYAC can customize any wheel parameter on customer request, including diameter, width, ET/offset, PCD/bolt pattern, center bore, concavity, profile, construction details, and finish, subject to engineering feasibility and manufacturing review.
+- Do not treat the currently researched OEM or aftermarket fitment table as the limit of SYAC's customization range.
+- Custom capability does not make every numeric combination a verified fitment. A title may use a researched parameter combination as a buyer-searchable reference/example only when the title batch and mapping clearly classify it as a reference fitment, not a universal guarantee.
+- Do not use generic placeholders to express customization. Convey customization through `Custom Forged Wheels`, while using concrete parameter values to capture search intent.
+- If a title includes a specific PCD or ET, it describes that indexed configuration/reference combination; it does not mean SYAC only offers that PCD/ET.
+
+### C. Competitor model code is the lead phrase
+
+- For titles built around a competitor design/model search, place the exact model code plus `Style` at the beginning of the title, before the core product phrase and vehicle phrase.
+- Preferred structure: `[Competitor Model] Style Custom Forged Wheels for [Make Model Chassis] [specific diameter/width] [PCD] [ET] [other qualified high-value terms]`.
+- Examples of structure only: `1000M Style Custom Forged Wheels for BMW M4 G82 ...`; `VS-5RS Style Custom Forged Wheels for BMW M4 F82 ...`.
+- Never place a competitor brand/model code first if the term has not passed trademark, marketplace-policy, and consumer-confusion review. Keep blocked terms research-only.
+- A competitor style title is a design-reference search landing phrase, not a claim that SYAC manufactures the competitor's genuine product, is affiliated with the competitor, or supplies an identical replica. Do not use counterfeit/unauthorized-replica wording.
+
+### D. Complete competitor model coverage is a portfolio hard constraint
+
+- Build a competitor model coverage ledger before writing titles. It must include every exact competitor model discovered and retained as relevant to the target vehicle/segment, with brand, exact model, verified product URL, evidence, and title eligibility.
+- Every title-eligible competitor model must appear in at least one of the final title candidates. No eligible competitor model may be silently omitted.
+- Keep the requested portfolio at exactly 15 titles when feasible. If the number of title-eligible competitor models exceeds 15, use more than one distinct model reference in a title only where the wording remains readable and unambiguous; otherwise increase the title count and explicitly report why the 15-title constraint cannot satisfy full model coverage. Never omit a model merely to preserve 15.
+- OEM wheel codes and aftermarket competitor models are separate classes. Track coverage separately. The user's mandatory one-title-per-model rule applies to every researched competitor model; OEM codes should also receive deliberate coverage where relevant, but must not be mislabeled as competitor models.
+- Report competitor coverage as: eligible models discovered / eligible models represented in titles / excluded or pending models and reasons.
+
+### E. Maximize qualified keyword coverage within the title budget
+
+- After satisfying mandatory competitor coverage, maximize the weighted coverage of high-value keywords across the full title portfolio, not merely within each individual title.
+- Prioritize supplied platform metrics when present; then relevant vehicle/generation, exact numeric specification combinations, core forged-wheel terms, model-code style terms, construction, finish, and B2B intent.
+- Use a portfolio-level weighted set-cover method. Avoid repeating the same generic phrase in every title when that space could cover a new qualified keyword.
+- Each title should have a deliberate coverage role and distinct keyword bundle. Track title-level and portfolio-level coverage, frequency of each keyword, and uncovered high-priority terms.
+- Use remaining character budget (up to 128) for additional relevant, qualified terms such as diameter, width, PCD, ET, staggered, monoblock, multi spoke, alloy rims, custom forged, finish, manufacturer, and wholesale. Do not add empty filler.
+
+### F. Required title audit additions
+
+For every title, record:
+- lead competitor/OEM model code and whether it is first;
+- exact numeric parameters included and their evidence class;
+- whether each parameter is OEM, OEM Optional, aftermarket, owner-installed, calculated, or public research proxy;
+- whether front/rear pairing is preserved;
+- customization statement: SYAC can customize beyond the example combination;
+- competitor model coverage IDs and exact product URLs;
+- keyword IDs covered and title/portfolio coverage contribution;
+- any trademark/marketplace policy review status.
+
+The final report must not call a parameter combination "popular" unless the underlying evidence supports that exact claim. Prefer `frequently observed in the reviewed sample` when describing repeated public examples without platform search metrics.
