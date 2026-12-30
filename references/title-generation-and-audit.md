@@ -174,3 +174,24 @@ Do not insert exact dimensions, offsets, PCD, or competitor model names in examp
 - [ ] Exact 128 was pursued without padding.
 - [ ] Candidate is distinct from the rest of the portfolio.
 - [ ] Shortfall, exclusions, and unresolved reviews are disclosed.
+
+## 13. SYAC Alibaba title batch policy — 15 forged titles
+
+For the current SYAC workflow, this section supersedes the generic 50-title portfolio target and any cast-title examples above:
+
+- Produce exactly 15 distinct candidates per requested vehicle/generation batch, provided 15 can pass the hard gates. If fewer pass, provide only valid candidates and explicitly report the shortfall; never pad or invent.
+- Generate forged-wheel titles only. Do not generate cast-wheel titles in this batch.
+- Target a length as close to 128 characters as possible, with a strict maximum of 128. Prefer a high-quality 124–128 character range when the qualified keyword inventory supports it. Count spaces and punctuation. Record the count and counting method for every title.
+- Use 'for' to connect the wheel product phrase to the vehicle make/model, e.g. 'Forged Wheels for BMW G80 M3'. Do not phrase the title as if BMW is the wheel manufacturer.
+- Fix the title structure before inserting researched keyword phrases. Recommended structure: Custom [Forged Wheel Product Phrase] + [Verified Model-Code Style Reference] + for [Make Model Chassis] + [Verified Size / Finish / Construction / B2B Modifier]. Adapt order for natural English; never force every slot into every title.
+- Competitor wheel model codes and OEM wheel model codes are priority keyword opportunities. When a model/code is used in a public title, pair it with 'Style' (e.g. BBS FI-R Style, 824M Style) and pass trademark/marketplace confusion review. The word Style does not automatically make use lawful or non-misleading. Do not imply genuine OEM supply, affiliation, authorization, or identical design. If uncertain, retain the code in research data but do not publish it in a candidate title.
+- OEM specification research is not itself a title-keyword conclusion. OEM model codes may be considered as separate keyword entities, but OEM fitment dimensions must not be automatically copied into a title unless they describe the actual SYAC SKU.
+- No title may claim fitment, dimensions, finish, forged construction, monoblock/multi-piece construction, or commercial capability unless supported by product facts and exact fitment evidence.
+- Without imported Google/Alibaba tables, use publicly observed keyword seeds as research proxies only. Do not claim search-volume or Alibaba-frequency validation.
+
+### Required title output table
+
+| ID | Title | Characters | Structure slots used | Keyword concepts covered | Model-code Style term | Evidence / SKU dependency | Hard-gate status |
+|---|---|---:|---|---|---|---|---|
+
+Also provide a structure template separately from the 15 populated candidates so the user can later insert verified high-value platform keywords without redesigning the title architecture.
