@@ -167,3 +167,25 @@ Use precise labels:
 - **Not found in reviewed sources:** research did not locate evidence; not proof of nonexistence.
 
 Never turn "not found" into "does not exist."
+
+## 9. Mandatory competitor and per-generation vehicle tables
+
+### Competitor products and finishes
+
+The competitor research deliverable must include one row per exact product/model and these fields:
+
+| Brand | Exact model/code | Product URL | Vehicle/generation claim | Front fitment | Rear fitment | Construction | Observed color(s) | Exact finish/surface treatment | Evidence type | Observation sample/date | Confidence / caveat |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+
+Use the exact manufacturer/product-page URL whenever available; retailer links must be separately identified. Record color and surface treatment as distinct fields (for example, Satin Black color vs Brushed / Clear Coat treatment) when the source distinguishes them. Do not invent finish names. Only call a color popular when a defined sample demonstrates repetition; otherwise use observed color(s) and disclose the sample size/scope. Search result counts are not popularity evidence.
+
+### Vehicle research, one table per chassis/generation
+
+Do not provide only a combined multi-generation summary. Create a separate table for each chassis/generation, with at least:
+
+| Make | Model | Chassis / generation | Body style | Model years | Market | Trim / variant | OEM wheel model/code | Front OEM wheel specification | Rear OEM wheel specification | Fitment class | Source URL | Verification note |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+
+Create separate rows for distinct OEM wheel models/codes and distinct front/rear combinations. Keep OEM Optional, aftermarket, owner-installed, and calculated fitment in separate tables or clearly separated sections. Do not merge body styles or generations (e.g. G80 Sedan and G81 Touring).
+
+OEM wheel specifications are a factual vehicle research output. They must not be presented as the title keyword strategy or as a recommendation to place those dimensions in a SYAC listing title. OEM model codes can still be stored as independent keyword entities.
