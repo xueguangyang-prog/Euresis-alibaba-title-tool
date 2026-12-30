@@ -197,3 +197,26 @@ Report by import batch and platform:
 - false-positive/false-negative corrections from human review.
 
 Use explicit denominators. A qualification rate is not a search-demand metric and not a title-coverage metric.
+
+## 13. Vehicle, chassis, model-code, and specification keywords are first-class entities
+
+Do not classify vehicle and fitment tokens as low-value noise merely because they are not generic product nouns. Preserve and classify at least these dimensions independently:
+
+- Make / brand (e.g. BMW)
+- Model / series (e.g. M3)
+- Chassis / generation (e.g. G80, F80, G81)
+- Body style (Sedan, Touring, Coupe, etc.)
+- Model year and LCI state
+- Trim / modification (Base, Competition, xDrive, CS, etc.)
+- OEM wheel model/code (e.g. 824M, 825M, 826M, 963M, 1000M)
+- Competitor brand and exact wheel model/code
+- Diameter, width, offset/ET, PCD/bolt pattern, center bore, tire size, axle
+- Finish/color and surface treatment
+
+These are separate keyword entities and may form compound long-tail phrases. Do not merge different chassis, model years, trims, markets, OEM codes, competitor model codes, or specifications into one canonical keyword. A term wrong for the current target (for example F80 in a G80 title batch) is scoped out of the current title set but retained in the broader vehicle keyword database with WRONG_GENERATION; it is not globally deleted.
+
+OEM and competitor model codes are priority research terms. Their title eligibility is conditional on the product being a clearly described style/design reference, natural wording, trademark review, and no implication of OEM origin, affiliation, authorization, or counterfeit identity. For public title candidates, use the model code with 'Style' (e.g. 824M Style) only after the risk review passes. Otherwise keep it research-only.
+
+## 14. Public keyword research when platform exports are absent
+
+When Google Keywords and Alibaba Keywords imports are unavailable, collect publicly observable keyword seeds from search suggestions, indexed product titles, competitor category/product pages, and public marketplace listings where accessible. Store source URL, observation date, query/context, and source type. Label these as Publicly observed keyword seed or Research proxy. They are not Google search-volume data, Alibaba search-frequency data, or verified popularity rankings. Never fabricate numeric metrics or platform demand.
