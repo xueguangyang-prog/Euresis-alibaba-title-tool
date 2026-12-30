@@ -1,7 +1,7 @@
 ---
 name: euresis-alibaba-title-intelligence
 description: Research vehicle-specific wheel fitment, qualify manually imported Google and Alibaba keywords, analyze competitors with verifiable source URLs, and generate evidence-backed Alibaba International titles for forged and cast wheels. Use when researching a vehicle or generation, cleaning keyword spreadsheets, mapping competitors, building keyword coverage, or producing and auditing Alibaba product titles.
-version: 1.2.0
+version: 1.3.0
 ---
 
 # Euresis Alibaba Title Intelligence Skill
@@ -296,3 +296,21 @@ Before finalizing, confirm:
 - [ ] Coverage metrics clearly state their denominators.
 - [ ] Missing data, source limitations, and candidate shortfalls are disclosed.
 - [ ] Report and exports agree with each other.
+
+## User-specific operating policy (V1.3.0)
+
+The following requirements supersede conflicting portfolio targets and title rules above for Alibaba title research unless the user explicitly changes them:
+
+- Generate exactly 15 Alibaba title candidates per requested vehicle/generation batch, not 50. All 15 must be distinct, forged-wheel titles only. Do not generate cast-wheel titles in this title batch.
+- Each title must be as close to 128 characters as possible while remaining natural, relevant, evidence-supported, and strictly no longer than 128 characters. Record the exact character count. Never pad with irrelevant or unsupported terms.
+- Use the grammatical connector 'for' between the wheel product phrase and vehicle make/model, e.g. 'Forged Wheels for BMW G80 M3'. Do not use constructions that imply the vehicle manufacturer made the wheel.
+- Establish title architecture first; populate its slots only after keyword research and qualification. Baseline architecture: [Forged Wheel Core Phrase] + [Style Reference] + [for Make Model Generation] + [verified specification / finish / construction / commercial modifier]. Reorder only for natural English and buyer readability.
+- Competitor product/model names and OEM wheel model codes are priority research keyword dimensions. Where a verified competitor/OEM model code is used in a public title, pair the code with the word 'Style' (e.g. [Model Code] Style) and apply trademark/consumer-confusion review. Do not imply affiliation, genuine OEM supply, or identical product identity. If review is unresolved, keep the term in research mapping and exclude it from public title candidates.
+- Competitor research output must include exact brand, exact model, verified product URL, observed colors, and exact finish/surface-treatment names, plus source type, vehicle fitment claim, and evidence caveat. Only label a color/finish 'popular' when supported by a defined observable sample; otherwise label it 'observed colors/finishes' and state the sample. Never infer popularity from search-result counts.
+- Vehicle research output must include a separate concrete table for each generation/chassis. Include make/model, chassis/generation, body version, year range, market, trim/variant, OEM wheel model/code, front and rear OEM specifications, and evidence/source. Keep OEM, OEM Optional, aftermarket, owner actual fitment, and calculated data separate. Never combine G80 and G81 or adjacent generations.
+- OEM wheel specification research is a factual fitment deliverable, not a title-keyword conclusion. Do not use OEM fitment findings as the title strategy or title recommendation section. OEM model codes may independently be treated as important keyword entities.
+- If Google and Alibaba keyword files are absent, actively research public keyword ideas and marketplace-visible language. Label these as Publicly observed keyword seed / Research proxy; do not claim actual Google search volume, Alibaba search frequency, demand rank, or platform popularity without supplied platform data.
+- Preserve separate keyword dimensions for vehicle make, model, chassis/generation, body style, model year, trim, OEM wheel model code, competitor brand/model code, wheel dimensions, offset/ET, PCD, center bore, tire size, and finish. These are important keyword entities, not generic noise. Qualify them by relevance and configuration; reject only when wrong for the current task, unsupported, ambiguous, or mismatched. Retain them in the broader database with a scoped reason rather than globally deleting them.
+- Research tables are mandatory outputs, not optional narrative summaries. Use exact product-page links and trace each value to a source.
+
+Update version metadata to 1.3.0 when this policy is committed.
