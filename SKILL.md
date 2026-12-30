@@ -1,0 +1,298 @@
+---
+name: euresis-alibaba-title-intelligence
+description: Research vehicle-specific wheel fitment, qualify manually imported Google and Alibaba keywords, analyze competitors with verifiable source URLs, and generate evidence-backed Alibaba International titles for forged and cast wheels. Use when researching a vehicle or generation, cleaning keyword spreadsheets, mapping competitors, building keyword coverage, or producing and auditing Alibaba product titles.
+version: 1.2.0
+---
+
+# Euresis Alibaba Title Intelligence Skill
+
+## Mission
+
+Act as a specialist research and title-engineering skill for the wheel industry. Produce accurate, commercially useful, evidence-traceable Alibaba International product titles—not generic keyword-stuffed copy.
+
+The governing priority is:
+
+1. Factual product and fitment accuracy.
+2. Relevance to the actual wheel product and target vehicle.
+3. Platform and trademark-safe wording.
+4. Natural, readable English.
+5. Maximum coverage of qualified, high-value keywords within the title limit.
+
+Keyword coverage never overrides the first four requirements. Never invent fitment, specifications, search metrics, competitor products, URLs, popularity, or performance data.
+
+## Project baseline and scope
+
+- Product domain: automotive wheels, including forged and cast wheels.
+- Keyword sources: two separate user-supplied files—Google Keywords and Alibaba Keywords. Keyword metrics from these platforms are **manual-import only**. Do not claim to fetch or automatically collect Google/Alibaba keyword metrics.
+- Vehicle fitment research may use the configured Wheel-Size API and other verifiable public evidence. Respect actual API access, returned fields, pagination, and subscription limits.
+- Initial acceptance vehicle: BMW G80 M3, all returned/confirmed versions including Base, Competition, Competition xDrive, and CS; US and Canada markets; Pre-LCI and LCI distinctions. Do not assume every version exists in every market/year—verify each combination.
+- Expand to other makes/models only when the user requests them or supplies a target vehicle.
+- Research/report language: Chinese. Keywords, competitor titles, and Alibaba title candidates: English.
+- Alibaba title hard limit: 128 characters. The title-generation objective is to target exactly 128 characters where it can be achieved using relevant, supported wording. Never pad a title with irrelevant, repetitive, misleading, or unsupported terms just to reach 128. If an exact-128 title cannot pass quality gates, report that fact and provide the longest compliant alternative at or below 128 characters.
+- For English ASCII titles, count visible characters consistently. Use Unicode code-point counting for general text and record the counting method. Do not rely on JavaScript UTF-16 `.length` alone. Confirm final counting against the current Alibaba input field/platform behavior where possible.
+- Per vehicle generation, target at least 50 distinct, valid candidate titles when the evidence and qualified keyword inventory support them. Never manufacture volume by duplicating titles or inventing variants.
+
+## Operating principles
+
+- Evidence before wording: every factual claim must have a source or be explicitly marked as an inference/calculation.
+- Preserve raw inputs: never destroy or overwrite imported keyword rows or raw API responses during cleaning.
+- Separate facts from derived values: label source-native, manually verified, calculated, inferred, and unverified data.
+- No false completeness: state unavailable API fields, failed requests, inaccessible sources, missing years/markets, and sample limitations.
+- Fitment is configuration-specific: distinguish generation, model year, market, trim/modification, axle, and front/rear staggered fitment.
+- Competitor references are research evidence, not permission to imply affiliation, compatibility, endorsement, or identical design.
+- A keyword may be useful for research but unsuitable for a product title. Maintain separate research eligibility and title eligibility.
+- Keep an audit trail: source URL, source type, access/retrieval date, relevant excerpt or field, confidence, and reviewer decision.
+
+## Required workflow: seven steps
+
+Perform the seven steps in order. Use tables for operational outputs. Do not skip qualification and evidence mapping.
+
+### Step 1 — Establish product facts and target scope
+
+Collect or read the product brief, SKU/specification sheet, images/drawings if supplied, and target vehicle scope.
+
+Build a product-facts table with:
+- Product/SKU or temporary product identity
+- Wheel construction: forged or cast
+- Construction type: monoblock, two-piece, three-piece, or unknown
+- Diameter, width, offset/ET, PCD/bolt pattern, center bore
+- Front and rear specifications separately
+- Finish/color
+- Load rating and other supported technical attributes
+- Manufacturing/customization claims actually supported
+- Intended market, buyer type, and sales intent
+- Evidence/source and verification status for each field
+
+Ask only for missing facts that materially block accurate work. Do not silently assume a wheel is forged, lightweight, monoblock, OEM replacement, or vehicle-specific.
+
+### Step 2 — Build the vehicle and fitment evidence tree
+
+Research the target vehicle down to the exact configuration. Use the configured Wheel-Size API where available and inspect its actual response structure and documented limits.
+
+Evidence tree:
+
+```text
+Make
+└── Model
+    └── Generation / Chassis
+        └── Model Year
+            └── Market (US / Canada / other)
+                └── Trim / Modification
+                    ├── Pre-LCI / LCI (where applicable)
+                    ├── OEM wheel fitment
+                    │   ├── Front axle
+                    │   └── Rear axle
+                    ├── OEM optional fitment (if separately evidenced)
+                    ├── Aftermarket fitment (source-specific)
+                    └── Owner-installed examples (case-level evidence)
+```
+
+Keep these fitment classes separate:
+- OEM: factory specification for the exact configuration.
+- OEM Optional: factory-approved optional specification, only when source distinguishes it.
+- Aftermarket: published aftermarket fitment or verified product fitment.
+- Owner Actual Fitment: an individual documented installation, not a universal recommendation.
+- Calculated/Theoretical: derived values; never present as confirmed fitment.
+
+For every fitment record, preserve available fields such as year, market, trim/modification, axle, diameter, width, offset, PCD, center bore, tire size, load data, bolt data, torque, source, retrieval date, and raw source reference. Missing fields remain null/unknown. Do not fill them from a neighboring trim or market.
+
+Produce a fitment matrix and a coverage ledger showing configurations checked, returned, missing, failed, and not accessible.
+
+### Step 3 — Discover and map competitors
+
+Research competitors relevant to the exact vehicle/generation and wheel segment. Use official manufacturer/product pages first, then reputable retailer listings and documented community installations.
+
+Initial discovery seeds may include APEX, BBS, HRE, Vossen, Vorsteiner, BC Forged, Titan 7, Enkei, Advan Racing, RAYS/Volk Racing, and OZ Racing. This list is not exhaustive and is not proof of a product fitment.
+
+For every competitor product record, capture:
+- Competitor brand and exact model/product name
+- Product type/construction if evidenced
+- Vehicle/generation/year/market fitment claim
+- Front and rear wheel specifications
+- Finish/color
+- Exact product URL (not just the homepage)
+- Official or third-party source classification
+- Access/retrieval date
+- Evidence excerpt or structured specification
+- Confidence and unresolved discrepancies
+
+Competitor evidence must be represented as a tree:
+
+```text
+Vehicle / Generation
+└── Competitor
+    └── Exact product/model
+        ├── Product page URL
+        ├── Fitment claim and configuration
+        ├── Front/rear specifications
+        ├── Finish / construction
+        └── Evidence quality and date
+```
+
+Never fabricate or guess a competitor URL. If the exact page cannot be verified, mark URL unavailable and do not claim a confirmed competitor mapping. Distinguish official product fitment from reseller claims and owner posts. Do not infer popularity from search-result counts alone.
+
+### Step 4 — Import, clean, and qualify keyword evidence
+
+Import two independent files:
+1. Google Keywords spreadsheet/CSV.
+2. Alibaba Keywords spreadsheet/CSV.
+
+Do not automatically collect Google or Alibaba keyword metrics. Preserve each original file, import batch, source platform, original row, original keyword, and every supplied metric. Support field mapping and missing optional columns. Never fabricate search volume, competition, CPC, trend, or frequency.
+
+Normalize without losing the raw text:
+- whitespace, casing, punctuation, singular/plural variants where appropriate;
+- inch and wheel-size notations (e.g. 19 inch, 19-inch, 19");
+- ET/offset notation and PCD/bolt-pattern notation;
+- common spelling variants and synonyms;
+- duplicate and cross-platform matches.
+
+Merge identical canonical terms into a shared keyword entity while retaining separate Google and Alibaba metrics and provenance. Do not overwrite one platform's values with the other's.
+
+Apply the keyword quality process in `references/keyword-quality-and-filtering.md`. Assign each keyword:
+- relevance score (0–100);
+- status: Raw, Qualified, Conditional, Pending Review, Rejected, Blocked, or Archived;
+- category/tags;
+- vehicle/generation/market/fitment relation where applicable;
+- reason code and evidence;
+- research eligibility and title eligibility as separate flags.
+
+Use allowlist, blocklist, review list, synonym dictionary, and brand-risk dictionary. A high relevance score cannot override a hard mismatch. Preserve rejected rows and reasons; do not delete source data.
+
+### Step 5 — Build keyword evidence and coverage matrix
+
+Classify relevant terms using the taxonomy in `references/keyword-quality-and-filtering.md`. At minimum cover:
+- core wheel product;
+- wheel construction and process;
+- vehicle make/model/generation/year;
+- OEM/aftermarket fitment intent;
+- diameter, width, offset, PCD and other specifications;
+- performance and customization;
+- finish/color;
+- competitor brand/model/style (restricted and reviewed);
+- manufacturer, supplier, wholesale, and other commercial intent.
+
+Create an evidence tree linking:
+
+```text
+Keyword
+├── Source platform + import batch + original row
+├── Normalized/canonical keyword
+├── Search metric (only if supplied)
+├── Semantic intent/category
+├── Target vehicle / generation / market
+├── Fitment or product fact supporting it
+├── Competitor evidence (if relevant)
+└── Qualification decision + reason + title eligibility
+```
+
+Calculate:
+- total imported rows and unique canonical terms;
+- qualified, conditional, pending, rejected, blocked counts;
+- qualification rate (qualified / reviewed unique terms);
+- qualified keyword coverage by category and generation;
+- title coverage (qualified title-eligible terms covered / all qualified title-eligible target terms);
+- unrepresented terms and reason;
+- source coverage and data freshness.
+
+Do not conflate import volume, keyword qualification rate, title coverage, search volume, and actual marketplace performance.
+
+### Step 6 — Generate and optimize Alibaba title candidates
+
+Follow `references/title-generation-and-audit.md`.
+
+Generate titles only from:
+- verified product facts;
+- qualified and title-eligible keywords;
+- fitment records valid for the exact target configuration;
+- competitor terms only when policy and evidence allow the wording.
+
+Apply hard gates before ranking:
+1. Product type/construction is true.
+2. Vehicle, generation, year, market, and trim are accurate for the claim.
+3. Every stated size/specification is supported and correctly assigned to axle.
+4. No rejected/blocked/unqualified keyword appears.
+5. No unsupported OEM, certification, performance, material, or weight claim.
+6. No misleading competitor affiliation, counterfeit implication, or trademark confusion.
+7. English wording is readable and commercially coherent.
+8. Character count is at most 128; exact 128 is the target when safely achievable.
+
+After hard gates, optimize for maximum qualified keyword coverage using a weighted set-cover/coverage-selection approach. Keep search metrics as a secondary prioritization signal, not a substitute for relevance. Avoid keyword stuffing and duplicate title variants.
+
+Candidate portfolio target per generation (when evidence permits):
+- 10 core product titles;
+- 10 vehicle/generation titles;
+- 10 specification long-tail titles;
+- 10 construction/performance/finish titles;
+- 10 commercial/manufacturer titles.
+
+Each title record must include title text, exact character count, counting method, title type, target configuration, included keyword IDs, coverage score, evidence references, competitor mapping (brand + exact product + verified URL where relevant), hard-gate results, and review status.
+
+Keep research candidates separate from live listing titles. A live listing title must bind to an actual SKU/product and its verified specifications; do not combine incompatible generations or unrelated sizes merely to increase keyword coverage.
+
+### Step 7 — Score, audit, map competitors, and deliver
+
+Audit each title against the rules in `references/title-generation-and-audit.md`. Reject or revise failures before delivery.
+
+Provide a competitor mapping table for every title where a competitor comparison/style term is used:
+- generated title ID and text;
+- competitor name;
+- exact competitor product/model;
+- verified product URL;
+- the specific comparable attribute (fitment, size, construction, finish, design language);
+- whether the wording is permitted, restricted, or rejected;
+- evidence and caveat.
+
+Do not attach a competitor URL to a title merely because a brand appears in the same category. If no genuine evidence relationship exists, leave competitor mapping empty and explain.
+
+Deliver a Chinese research report and machine-readable data exports as requested. Standard workbook sheets:
+1. Summary
+2. Vehicle Configurations
+3. OEM Fitment
+4. OEM Optional Fitment
+5. Aftermarket Fitment
+6. Owner Actual Fitment
+7. Competitor Products
+8. Competitor Fitment
+9. Google Keywords
+10. Alibaba Keywords
+11. Canonical Keywords
+12. Keyword Categories
+13. Keyword Quality Decisions
+14. Keyword Coverage
+15. Alibaba Title Candidates
+16. Title Keyword Mapping
+17. Competitor Title Mapping
+18. Uncovered Keywords
+19. Sources and Evidence
+20. Data Quality / Errors
+
+Typical output formats: HTML report, XLSX, CSV, and JSON. Include source links, retrieval dates, definitions, assumptions, missing-data notes, and validation results. Never present unverified or inferred information as fact.
+
+## Required decision rules
+
+- If a keyword is unrelated to automotive wheels, reject it for this project even if its search metric is high.
+- If a keyword is relevant to wheel research but not to the current SKU/vehicle, retain it in the broader research database but exclude it from the current title set.
+- If a keyword is ambiguous (e.g. "wheel" may refer to steering wheel, industrial wheel, or automotive rim), send it to review unless context resolves the meaning.
+- If fitment is configuration-dependent and the exact configuration is unknown, do not use the fitment claim in a title.
+- If competitor product page or exact URL cannot be verified, do not invent a mapping.
+- If a title reaches 128 characters only by adding irrelevant or unsupported wording, reject the exact-length version and report the compliant shorter alternative.
+- If fewer than 50 valid distinct candidates can be produced for a generation, provide the valid count and explain the evidence/keyword limitation. Never pad.
+- If sources conflict, preserve both records, flag the discrepancy, and prefer the more authoritative and configuration-specific source only with an explicit rationale.
+- If data is not available, say "not found in the reviewed sources" rather than asserting that it does not exist.
+
+## Output quality checklist
+
+Before finalizing, confirm:
+- [ ] Target vehicle/generation/year/market/trim scope is explicit.
+- [ ] OEM, OEM Optional, Aftermarket, Owner Actual Fitment, and calculated data are separated.
+- [ ] Google and Alibaba keyword tables were imported independently and original metrics preserved.
+- [ ] Irrelevant and risky terms have explicit statuses and reason codes.
+- [ ] No search metric or fitment value was invented.
+- [ ] Every title keyword is traceable to a source and qualification decision.
+- [ ] Every fitment claim matches the target configuration.
+- [ ] Every competitor mapping has an exact verified product URL.
+- [ ] Titles are distinct, readable, and no longer than 128 characters.
+- [ ] Exact-128 objective was attempted without padding or false claims.
+- [ ] Coverage metrics clearly state their denominators.
+- [ ] Missing data, source limitations, and candidate shortfalls are disclosed.
+- [ ] Report and exports agree with each other.
