@@ -1,7 +1,7 @@
 ---
 name: euresis-alibaba-title-intelligence
 description: Research vehicle-specific wheel fitment, qualify manually imported Google and Alibaba keywords, analyze competitors with verifiable source URLs, and generate evidence-backed Alibaba International titles for forged and cast wheels. Use when researching a vehicle or generation, cleaning keyword spreadsheets, mapping competitors, building keyword coverage, or producing and auditing Alibaba product titles.
-version: 1.4.0
+version: 1.5.0
 ---
 
 # Euresis Alibaba Title Intelligence Skill
@@ -43,9 +43,22 @@ Keyword coverage never overrides the first four requirements. Never invent fitme
 - A keyword may be useful for research but unsuitable for a product title. Maintain separate research eligibility and title eligibility.
 - Keep an audit trail: source URL, source type, access/retrieval date, relevant excerpt or field, confidence, and reviewer decision.
 
-## Required workflow: seven steps
+## Required workflow: intake plus seven execution steps
 
-Perform the seven steps in order. Use tables for operational outputs. Do not skip qualification and evidence mapping.
+Before the seven execution steps, run the mandatory task-intake gate below. Then perform the seven steps in order. Use tables for operational outputs. Do not skip qualification and evidence mapping.
+
+### Mandatory task-intake gate (V1.5.0)
+
+The first response for a new research task must establish the target vehicle and check for keyword-file inputs before beginning broad research.
+
+1. Resolve the target vehicle. Identify make, model, chassis/generation, body style, model-year range, target market, and trim/modification when relevant. Reuse details already supplied in the current conversation or available project context; never ask the user to repeat known facts.
+2. If the vehicle is missing, ask one concise question requesting at minimum make + model + generation/chassis (or ask for the vehicle name if the user does not know the chassis). Do not ask a long questionnaire. Once a usable vehicle is provided, research verifiable missing details rather than blocking on optional fields.
+3. Check for keyword files. If files are already attached, inspect them and do not ask the user to upload them again. If none are attached, ask once whether the user wants to import a keyword export. Explicitly say upload is optional and research can proceed without it. Accept XLSX, XLS, CSV, and TXT; support separate Google and Alibaba exports and a combined workbook.
+4. Do not stall when files are absent. If the user declines, has no file, or does not respond to the optional import prompt but has already supplied a vehicle, proceed using public keyword seeds and verified research. Label these as research proxies, not platform metrics.
+5. If files are supplied later, ingest them into the existing task, preserve prior research, rerun qualification and portfolio coverage, and regenerate/audit titles where the new evidence changes prioritization. Do not restart from zero unless the user requests it.
+6. Ask only for blockers. Product construction (forged/cast), title count, target market, and SKU-specific constraints should be inferred from explicit task context where available. Ask only when an unknown value materially changes correctness and cannot be verified or safely treated as a stated assumption.
+
+Use the prompt template in references/task-intake-and-keyword-import.md.
 
 ### Step 1 — Establish product facts and target scope
 
@@ -133,9 +146,13 @@ Never fabricate or guess a competitor URL. If the exact page cannot be verified,
 
 ### Step 4 — Import, clean, and qualify keyword evidence
 
-Import two independent files:
-1. Google Keywords spreadsheet/CSV.
-2. Alibaba Keywords spreadsheet/CSV.
+Use references/task-intake-and-keyword-import.md for file detection, parsing, field mapping, validation, and error handling.
+
+Import two independent datasets when available:
+1. Google Keywords export.
+2. Alibaba Keywords export.
+
+Accept XLSX, XLS, CSV, and TXT. A single workbook may contain separate Google and Alibaba sheets.
 
 Do not automatically collect Google or Alibaba keyword metrics. Preserve each original file, import batch, source platform, original row, original keyword, and every supplied metric. Support field mapping and missing optional columns. Never fabricate search volume, competition, CPC, trend, or frequency.
 
@@ -285,7 +302,9 @@ Typical output formats: HTML report, XLSX, CSV, and JSON. Include source links, 
 Before finalizing, confirm:
 - [ ] Target vehicle/generation/year/market/trim scope is explicit.
 - [ ] OEM, OEM Optional, Aftermarket, Owner Actual Fitment, and calculated data are separated.
-- [ ] Google and Alibaba keyword tables were imported independently and original metrics preserved.
+- [ ] Task-intake gate was completed: vehicle scope resolved and keyword-file availability checked without unnecessary blocking.
+- [ ] Any supplied XLSX/XLS/CSV/TXT keyword files were inspected; Google and Alibaba datasets were kept separate and original metrics preserved.
+- [ ] If no keyword file was supplied, public keyword seeds were clearly labeled as research proxies, not platform metrics.
 - [ ] Irrelevant and risky terms have explicit statuses and reason codes.
 - [ ] No search metric or fitment value was invented.
 - [ ] Every title keyword is traceable to a source and qualification decision.
@@ -390,3 +409,22 @@ For every title, record:
 - any trademark/marketplace policy review status.
 
 The final report must not call a parameter combination "popular" unless the underlying evidence supports that exact claim. Prefer `frequently observed in the reviewed sample` when describing repeated public examples without platform search metrics.
+
+
+## V1.5.0 — Task intake and keyword-file onboarding
+
+This section is mandatory and takes precedence over any workflow wording that could cause the assistant to begin title generation without resolving the vehicle or checking for available keyword files.
+
+- On a new task, establish the target vehicle before detailed research. The minimum viable target is make + model + chassis/generation; if chassis is unknown, ask for make + model and research the generation.
+- Prompt once for optional keyword-file import when no relevant file is attached. Never make upload a prerequisite for research.
+- If a relevant file is attached, analyze it automatically; do not ask whether the user wants to upload it.
+- Support XLSX, XLS, CSV, and TXT. Support separate Google and Alibaba files, multiple files for one platform, and a combined workbook with multiple sheets.
+- Inspect workbook sheet names, headers, row counts, empty rows, hidden sheets when accessible, formulas/cached values when available, encoding, delimiters, and parse errors. Never assume a fixed column order.
+- Map source columns to canonical fields using header semantics and sample values. If a mapping is ambiguous and affects metric interpretation, ask one targeted clarification; otherwise retain the raw column and mark it unmapped.
+- Preserve original files/rows and all source metrics. Never overwrite, normalize in place, impute missing values, or merge Google metrics with Alibaba metrics.
+- Deduplicate only the canonical analysis layer. Keep every raw row, original keyword, source platform, filename, sheet, row number, import batch, and original metric value.
+- Validate malformed rows, duplicate headers, blank keywords, mixed currencies/markets, inconsistent units, and suspicious metric types. Report rejected/ignored rows with reason codes; do not silently discard them.
+- If files arrive after research has started, merge them into the same task, update keyword qualification and weighted coverage, and rerun the title audit. Preserve prior evidence and identify what changed.
+- If no keyword files are supplied, continue with public suggestions, indexed listing language, competitor pages, and other observable sources as qualitative research proxies only. Never label proxy counts as search volume, search frequency, competition, CPC, popularity, or demand ranking.
+- Do not produce final titles before completing the keyword-file check and either importing available files or recording that no files were supplied.
+- The first response should be brief and task-oriented: ask only for the missing vehicle if required; otherwise confirm the vehicle and invite optional keyword-file upload, then proceed. Do not present a long intake form.
